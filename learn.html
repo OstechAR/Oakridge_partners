@@ -1,29 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<!-- Consent defaults — must run before the GA tag loads.
-       Blocks analytics storage until the visitor accepts the cookie banner. -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',
-      'ad_storage': 'denied'
-    });
-    try {
-      if (localStorage.getItem('oakridge_cookie_consent') === 'accepted') {
-        gtag('consent', 'update', { 'analytics_storage': 'granted' });
-      }
-    } catch (e) {}
-  </script>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE2NVQL136"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-HE2NVQL136');
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Learn — Oakridge Partners</title>
@@ -42,6 +19,7 @@
       </button>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
         <li><a href="learn.html" aria-current="page">Learn</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="questionnaire.html" class="nav-cta">Get matched &rarr;</a></li>
@@ -60,39 +38,9 @@
 
     <section class="tight">
       <div class="container">
-        <div class="chip-grid">
-          <a class="chip-card" href="#" style="text-decoration:none; color: inherit;">
-            <p class="eyebrow" style="margin-bottom: 10px;">Credit</p>
-            <h3>How credit scores actually work</h3>
-            <p>What moves the number, what doesn't, and how long changes take to show up.</p>
-          </a>
-          <a class="chip-card" href="#" style="text-decoration:none; color: inherit;">
-            <p class="eyebrow" style="margin-bottom: 10px;">Credit cards</p>
-            <h3>Rewards vs. low interest: pick one</h3>
-            <p>Why most people should optimize for one or the other, not both.</p>
-          </a>
-          <a class="chip-card" href="#" style="text-decoration:none; color: inherit;">
-            <p class="eyebrow" style="margin-bottom: 10px;">Insurance</p>
-            <h3>What bundling actually saves you</h3>
-            <p>A realistic look at home and auto bundle discounts.</p>
-          </a>
-          <a class="chip-card" href="#" style="text-decoration:none; color: inherit;">
-            <p class="eyebrow" style="margin-bottom: 10px;">Mortgages</p>
-            <h3>Fixed vs. variable, explained simply</h3>
-            <p>The trade-off in plain terms, without the spreadsheet.</p>
-          </a>
-          <a class="chip-card" href="#" style="text-decoration:none; color: inherit;">
-            <p class="eyebrow" style="margin-bottom: 10px;">Loans</p>
-            <h3>Debt consolidation: when it helps</h3>
-            <p>The situations where combining debt actually saves money.</p>
-          </a>
-          <a class="chip-card" href="#" style="text-decoration:none; color: inherit;">
-            <p class="eyebrow" style="margin-bottom: 10px;">Banking</p>
-            <h3>What "no-fee" banking really means</h3>
-            <p>Reading the fine print on fee-free chequing accounts.</p>
-          </a>
+        <div class="chip-grid" id="learn-grid">
+          <p style="color: var(--oak-sage);">Loading guides&hellip;</p>
         </div>
-        <p style="margin-top: 30px; color: var(--oak-sage); font-size: 0.9rem;">More guides are added regularly. Articles link out from <code>/learn/</code> as they're published.</p>
       </div>
     </section>
   </main>
@@ -108,5 +56,7 @@
 
   <script src="js/utils.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/learn.js"></script>
 </body>
 </html>
