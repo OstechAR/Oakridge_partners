@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "slug": "how-credit-scores-actually-work",
+    "title": "How credit scores actually work",
+    "category": "credit",
+    "read_time": "4 min read",
+    "excerpt": "What moves the number, what doesn't, and how long changes take to actually show up.",
+    "content": "<p>Your credit score is built from five weighted factors: payment history, amounts owed, length of credit history, new credit, and credit mix. Payment history and amounts owed carry the most weight by far — together they're usually well over half the score.</p><p>The part most people get wrong is timing. A missed payment can hit your score within a single billing cycle, but a positive change — like paying down a balance — often takes a full statement cycle to show up, since it depends on when your lender reports to the bureau. Don't expect same-day results.</p><p>If you're building credit from nothing, the fastest lever is usually a secured card used lightly and paid in full every month. If you're rebuilding after a setback, the fastest lever is usually paying down revolving balances below 30% of their limit — that ratio matters more than the raw dollar amount.</p><p>One thing that rarely helps as much as people expect: closing old accounts. Length of credit history counts your oldest account's age, so closing it can quietly lower your average account age and hurt more than it helps.</p>"
+  },
+  {
+    "id": 2,
+    "slug": "rewards-vs-low-interest-pick-one",
+    "title": "Rewards vs. low interest: pick one",
+    "category": "credit-cards",
+    "read_time": "3 min read",
+    "excerpt": "Why most people should optimize a credit card for one or the other, not both.",
+    "content": "<p>Rewards cards make their money on interest charged to people who don't pay in full every month. If there's any realistic chance you'll carry a balance, a low-interest card will almost always save you more than a rewards card earns you back — the math isn't close.</p><p>If you reliably pay in full, the interest rate becomes close to irrelevant, and a rewards card is close to free money on your regular spending. The common mistake is picking a rewards card for the perks, then carrying a balance on it anyway — at that point the interest wipes out months of points in a single cycle.</p><p>A simple gut check: look at your last three statements. If you paid the full balance every time, optimize for rewards. If you carried a balance more than once, optimize for the lowest rate you can get, full stop.</p>"
+  },
+  {
+    "id": 3,
+    "slug": "what-bundling-insurance-actually-saves",
+    "title": "What bundling actually saves you",
+    "category": "insurance",
+    "read_time": "3 min read",
+    "excerpt": "A realistic look at home and auto bundle discounts, and when they're not actually cheaper.",
+    "content": "<p>Insurers advertise bundle discounts of up to 20-25%, but that's a discount off each policy's own price with that specific insurer — not necessarily the lowest price you could get by shopping each policy separately across different insurers.</p><p>It's worth getting a bundled quote and two standalone quotes from different insurers before deciding anything. Bundling tends to win most often when your current provider is already competitive on at least one of the two policies; it tends to lose when you're bundling with an insurer that's mediocre on both.</p><p>A quick rule of thumb: if switching just your auto insurance alone would save you more than the bundle discount is worth, the bundle isn't actually saving you anything — it's just consolidating you with the more expensive option.</p>"
+  },
+  {
+    "id": 4,
+    "slug": "fixed-vs-variable-explained-simply",
+    "title": "Fixed vs. variable, explained simply",
+    "category": "mortgages",
+    "read_time": "4 min read",
+    "excerpt": "The mortgage rate trade-off in plain terms, without the spreadsheet.",
+    "content": "<p>A fixed rate locks your interest rate for the term — usually 1 to 5 years in Canada. Your payment doesn't move no matter what happens to interest rates in the broader economy. You're paying for that certainty.</p><p>A variable rate moves with your lender's prime rate. Historically, variable rates have come out cheaper over the long run more often than not — but 'more often' isn't 'always,' and the risk is concentrated exactly when you can least afford it: if rates rise sharply, your payment (or the portion going to principal, depending on the product) rises with it.</p><p>The honest way to decide: if a rate increase of 2 full percentage points would meaningfully strain your budget, fixed is the safer choice even if it costs slightly more on average. If you have real room to absorb a payment increase, variable has historically paid off more often than not.</p>"
+  },
+  {
+    "id": 5,
+    "slug": "debt-consolidation-when-it-helps",
+    "title": "Debt consolidation: when it helps",
+    "category": "loans",
+    "read_time": "3 min read",
+    "excerpt": "The specific situations where combining debt actually saves money — and where it doesn't.",
+    "content": "<p>Consolidation helps when you're replacing several high-interest debts (credit cards, especially) with a single loan at a meaningfully lower rate. The savings come from the rate difference, not from the act of combining itself — combining debts at the same or a higher rate doesn't help you at all, it just simplifies your paperwork.</p><p>It helps most when you also stop using the credit cards you just paid off. The most common way consolidation backfires: someone pays off their cards with a loan, then runs the card balances back up on top of the new loan payment — ending up with more total debt than before.</p><p>Before consolidating, add up the total interest you'd pay under your current debts versus the new loan, including any origination fees. If the new loan's total cost isn't clearly lower, the main benefit you're paying for is just a single monthly payment — which has value, but isn't the same as savings.</p>"
+  },
+  {
+    "id": 6,
+    "slug": "what-no-fee-banking-really-means",
+    "title": "What \"no-fee\" banking really means",
+    "category": "banking",
+    "read_time": "3 min read",
+    "excerpt": "Reading the fine print on fee-free chequing accounts before you switch.",
+    "content": "<p>\"No monthly fee\" almost always refers to the account maintenance fee specifically — it doesn't automatically mean no fees at all. Common ones to check for separately: e-transfer limits (some cap free transfers per month), non-network ATM withdrawal fees, and foreign transaction fees on debit purchases.</p><p>The other thing worth checking: interest on your balance. A truly no-fee account with 0% interest can cost you more in lost interest over a year than a account with a small monthly fee but a meaningful savings rate — do the math on your actual average balance, not just the fee line.</p><p>If you're switching primarily to avoid fees, confirm there's no minimum balance requirement to keep the &quot;no-fee&quot; status — some accounts are only free above a certain balance and revert to a monthly fee if you dip below it.</p>"
+  }
+]
