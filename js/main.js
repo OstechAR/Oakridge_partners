@@ -1,111 +1,89 @@
-/* Runs on every page. */
-
-document.addEventListener("DOMContentLoaded", () => {
-  // Mobile nav toggle
-  const toggle = document.querySelector(".nav-toggle");
-  const links = document.querySelector(".nav-links");
-  if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      const isOpen = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
-    });
-  }
-
-  // Mark the current page's nav link
-  const path = window.location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav-links a").forEach((a) => {
-    const href = a.getAttribute("href");
-    if (href === path) a.setAttribute("aria-current", "page");
-  });
-
-  // Footer year
-  document.querySelectorAll("[data-year]").forEach((el) => {
-    el.textContent = new Date().getFullYear();
-  });
-});
-/* ===========================================================
-   Cookie consent banner. Shows once, remembers the choice in
-   localStorage, and updates Google's Consent Mode accordingly
-   so analytics_storage only turns on after explicit accept.
-   =========================================================== */
+/* Runs on every page: builds the site bar and footer (so they can't drift
+   apart between pages), and shows the cookie banner. To change the menu,
+   edit NAV below — nowhere else. */
 
 (function () {
-  const STORAGE_KEY = "oakridge_cookie_consent";
+  // 404.html can be served from any address, so it sets data-root="/".
+  const ROOT = document.documentElement.dataset.root || "";
+  const PRAXIS_HOME = "https://praxis.oakridgepartners.ca/";
 
-  document.addEventListener("DOMContentLoaded", () => {
-    injectBanner();
-    const saved = getSavedConsent();
-    if (!saved) showBanner();
+  const NAV = [
+    { href: "learn.html", label: "Learn", also: ["guide.html"] },
+    { href: "about.html", label: "About", minor: true },
+  ];
+  const CTA = { href: "questionnaire.html", label: "Get matched", also: ["results.html"] };
+  const LEGAL = [
+    { href: "disclosure.html", label: "Disclosure" },
+    { href: "privacy.html", label: "Privacy policy" },
+  ];
 
-    // Exposed globally so a "Cookie preferences" link anywhere on
-    // the site (e.g. footer, privacy.html) can reopen the banner.
-    window.OakridgeConsent = {
-      open: showBanner,
-      current: getSavedConsent,
-    };
-  });
+  const MARK = '<span class="mark" aria-hidden="true"><i class="g"></i><i class="b"></i><i class="w"></i></span>';
+  const brand = `<a class="brand" href="${ROOT}index.html" aria-label="Oakridge Partners, home">${MARK}<b>Oakridge</b><span class="sub">Partners</span></a>`;
 
-  function getSavedConsent() {
-    try {
-      return localStorage.getItem(STORAGE_KEY);
-    } catch (e) {
-      return null;
-    }
+  const here = window.location.pathname.split("/").pop() || "index.html";
+  const isHere = (item) => item.href === here || (item.also || []).includes(here);
+  const current = (item) => (isHere(item) ? ' aria-current="page"' : "");
+
+  const header = document.querySelector("[data-site-header]");
+  if (header) {
+    header.innerHTML = `
+      <a class="skip" href="#main">Skip to content</a>
+      <div class="wrap bar-inner">
+        ${brand}
+        <nav class="site-nav" aria-label="Site">
+          ${NAV.map((n) => `<a href="${ROOT}${n.href}"${n.minor ? ' class="minor"' : ""}${current(n)}>${n.label}</a>`).join("")}
+          <a class="cta" href="${ROOT}${CTA.href}">${here === "results.html" ? "Retake" : CTA.label}</a>
+        </nav>
+      </div>`;
   }
 
-  function saveConsent(value) {
-    try {
-      localStorage.setItem(STORAGE_KEY, value);
-    } catch (e) {
-      console.error("Oakridge: could not save cookie consent", e);
-    }
+  const footer = document.querySelector("[data-site-footer]");
+  if (footer) {
+    footer.innerHTML = `
+      <div class="wrap foot-inner">
+        ${brand}
+        <nav aria-label="Footer">
+          <a href="${ROOT}${CTA.href}">${CTA.label}</a>
+          ${[...NAV, ...LEGAL].map((n) => `<a href="${ROOT}${n.href}">${n.label}</a>`).join("")}
+          <a class="out" href="${PRAXIS_HOME}">Praxis</a>
+        </nav>
+        <p>Oakridge Partners helps you compare financial products, and may earn a commission from some links. We are not a bank, lender, insurer or licensed financial advisor, and nothing on this site is personalized financial advice. Always read a product’s full terms before applying.</p>
+        <p>© ${new Date().getFullYear()} Oakridge Partners</p>
+      </div>`;
   }
 
-  function injectBanner() {
-    if (document.getElementById("cookie-banner")) return;
-    const el = document.createElement("div");
-    el.id = "cookie-banner";
-    el.className = "cookie-banner";
-    el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Cookie preferences");
-    el.innerHTML = `
-      <div class="cookie-banner-inner">
-        <p class="cookie-banner-text">
-          We use analytics cookies to understand how visitors use this site. No cookies are used to sell your data.
-          See our <a href="privacy.html">privacy policy</a> for details.
-        </p>
-        <div class="cookie-banner-actions">
-          <button type="button" class="btn btn-secondary" id="cookie-decline">Decline</button>
-          <button type="button" class="btn btn-primary" id="cookie-accept">Accept</button>
-        </div>
+  /* ---------- Cookie consent ----------
+     Shows once, remembers the choice in localStorage, and updates Google's
+     Consent Mode so analytics only turns on after an explicit accept. */
+  const KEY = "oakridge_cookie_consent";
+  const saved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const save = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+
+  const banner = document.createElement("div");
+  banner.className = "cookie-banner";
+  banner.setAttribute("role", "region");
+  banner.setAttribute("aria-label", "Cookie preferences");
+  banner.innerHTML = `
+    <div class="cookie-banner-inner">
+      <p>We use analytics cookies to understand how visitors use this site. Nothing is used to sell your data. See the <a href="${ROOT}privacy.html">privacy policy</a>.</p>
+      <div class="actions">
+        <button type="button" class="btn" data-consent="declined">Decline</button>
+        <button type="button" class="btn primary" data-consent="accepted">Accept</button>
       </div>
-    `;
-    document.body.appendChild(el);
+    </div>`;
+  document.body.appendChild(banner);
+  banner.addEventListener("click", (e) => {
+    const choice = e.target.closest("[data-consent]");
+    if (!choice) return;
+    const value = choice.dataset.consent;
+    save(value);
+    if (typeof gtag === "function") {
+      gtag("consent", "update", { analytics_storage: value === "accepted" ? "granted" : "denied" });
+    }
+    banner.classList.remove("visible");
+  });
+  if (!saved()) banner.classList.add("visible");
 
-    document.getElementById("cookie-accept").addEventListener("click", () => {
-      saveConsent("accepted");
-      if (typeof gtag === "function") {
-        gtag("consent", "update", { analytics_storage: "granted" });
-      }
-      hideBanner();
-    });
-
-    document.getElementById("cookie-decline").addEventListener("click", () => {
-      saveConsent("declined");
-      if (typeof gtag === "function") {
-        gtag("consent", "update", { analytics_storage: "denied" });
-      }
-      hideBanner();
-    });
-  }
-
-  function showBanner() {
-    const el = document.getElementById("cookie-banner");
-    if (el) el.classList.add("visible");
-  }
-
-  function hideBanner() {
-    const el = document.getElementById("cookie-banner");
-    if (el) el.classList.remove("visible");
-  }
+  // Lets a "Manage cookie preferences" button reopen the banner.
+  window.OakridgeConsent = { open: () => banner.classList.add("visible"), current: saved };
 })();

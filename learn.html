@@ -1,62 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Learn — Oakridge Partners</title>
-  <meta name="description" content="Plain-language guides on credit, insurance, mortgages, and banking." />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn | Oakridge Partners</title>
+<meta name="description" content="How money works, explained by Praxis by Oakridge: short videos, interactive pieces and a calculator, plus quick written guides.">
+<meta property="og:title" content="Learn | Oakridge Partners">
+<meta property="og:description" content="How money works, explained by Praxis by Oakridge: short videos, interactive pieces and a calculator, plus quick written guides.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Analytics, off until the visitor accepts the cookie banner. -->
+<script src="js/analytics.js"></script>
 </head>
 <body>
+<!-- The site bar and footer are built by js/main.js so every page matches. -->
+<header class="bar" data-site-header></header>
 
-  <header class="site-header">
-    <nav class="container nav">
-      <a class="nav-logo" href="index.html" aria-label="Oakridge Partners home">
-        <img src="images/logo.svg" alt="Oakridge Partners" />
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="learn.html" aria-current="page">Learn</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="questionnaire.html" class="nav-cta">Get matched &rarr;</a></li>
-      </ul>
-    </nav>
+<main id="main">
+<div class="wrap">
+  <header class="page-head">
+    <div class="by-praxis"><svg viewBox="-1 -1 2 2" aria-hidden="true"><circle r="1" fill="#D4AF37"/><circle r=".865" fill="none" stroke="#000" stroke-opacity=".38" stroke-width=".035"/><circle r=".785" fill="none" stroke="#000" stroke-opacity=".28" stroke-width=".02"/><path fill="#000" fill-rule="evenodd" d="M-.48 .61H-.245V.165H.095A.375 .38 0 0 0 .095-.595H-.48ZM-.245-.378H.135V-.055H-.245Z"/></svg><b>Praxis</b><span>by Oakridge</span></div>
+    <h1>Learn</h1>
+    <p class="lede">Praxis does Oakridge’s explaining. Each piece starts with one question about money and follows where it leads. Everything below opens on Praxis.</p>
+    <div class="actions"><a class="btn primary out" href="https://praxis.oakridgepartners.ca/">Go to Praxis</a></div>
   </header>
-
-  <main>
-    <section class="tight">
-      <div class="container">
-        <p class="eyebrow">Guides</p>
-        <h1 style="margin: 12px 0 10px; font-size: clamp(1.9rem, 3.4vw, 2.6rem);">Learn before you choose</h1>
-        <p style="max-width: 56ch; color: var(--oak-forest-light);">Plain-language explainers on the topics our questionnaire covers. No jargon, no sales pitch — just enough to make an informed decision.</p>
+  <div id="praxis-content"></div>
+  <section class="section">
+    <div class="split">
+      <div>
+        <h2>Quick reads</h2>
+        <p class="lede">Short written guides to the decisions the questionnaire covers.</p>
       </div>
-    </section>
-
-    <section class="tight">
-      <div class="container">
-        <div class="chip-grid" id="learn-grid">
-          <p style="color: var(--oak-sage);">Loading guides&hellip;</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>&copy; <span data-year></span> Oakridge Partners</span>
-        <a href="index.html" style="text-decoration:none;">Back to home</a>
-      </div>
+      <div class="rows" id="guide-list"><p class="muted" style="padding:14px 0">Loading guides…</p></div>
     </div>
-  </footer>
+  </section>
+</div>
+</main>
 
-  <script src="js/utils.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/products.js"></script>
-  <script src="js/learn.js"></script>
+<footer class="foot" data-site-footer></footer>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script src="data/praxis-snapshot.js"></script>
+<script src="js/praxis.js"></script>
+<script src="js/learn.js"></script>
 </body>
 </html>

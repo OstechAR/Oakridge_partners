@@ -1,89 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <!-- Consent defaults — must run before the GA tag loads.
-       Blocks analytics storage until the visitor accepts the cookie banner. -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',
-      'ad_storage': 'denied'
-    });
-    try {
-      if (localStorage.getItem('oakridge_cookie_consent') === 'accepted') {
-        gtag('consent', 'update', { 'analytics_storage': 'granted' });
-      }
-    } catch (e) {}
-  </script>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE2NVQL136"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-HE2NVQL136');
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your matches — Oakridge Partners</title>
-  <meta name="description" content="Financial products matched to your questionnaire answers." />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/cards.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your matches | Oakridge Partners</title>
+<meta name="description" content="Financial products matched to your questionnaire answers.">
+<meta property="og:title" content="Your matches | Oakridge Partners">
+<meta property="og:description" content="Financial products matched to your questionnaire answers.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Analytics, off until the visitor accepts the cookie banner. -->
+<script src="js/analytics.js"></script>
 </head>
 <body>
+<!-- The site bar and footer are built by js/main.js so every page matches. -->
+<header class="bar" data-site-header></header>
 
-  <header class="site-header">
-    <nav class="container nav">
-      <a class="nav-logo" href="index.html" aria-label="Oakridge Partners home">
-        <img src="images/logo.svg" alt="Oakridge Partners" />
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="learn.html">Learn</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="questionnaire.html" class="nav-cta">Retake &rarr;</a></li>
-      </ul>
-    </nav>
+<main id="main">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Here’s what fits</h1>
+    <div id="results-summary"></div>
   </header>
+  <div id="results" class="group"><p class="muted">Loading your matches…</p></div>
+</div>
+</main>
 
-  <main>
-    <section class="tight">
-      <div class="container">
-        <p class="eyebrow">Your results</p>
-        <h1 style="margin: 12px 0 8px; font-size: clamp(1.8rem, 3vw, 2.4rem);">Here's what fits</h1>
-        <p id="results-summary" style="color: var(--oak-forest-light); margin-bottom: 8px;"></p>
-        <a href="questionnaire.html" id="results-empty-retake" class="btn btn-secondary" style="display:none; margin-top: 14px;">Retake the questionnaire</a>
-      </div>
-    </section>
+<footer class="foot" data-site-footer></footer>
 
-    <section class="tight">
-      <div class="container">
-        <div class="product-grid" id="results-grid">
-          <p style="color: var(--oak-sage);">Loading your matches&hellip;</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="disclosure-bar">
-    These results are based on informational matching, not personalized financial advice. <a href="disclosure.html">Read our disclosure</a>.
-  </div>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>&copy; <span data-year></span> Oakridge Partners</span>
-        <a href="index.html" style="text-decoration:none;">Back to home</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/utils.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/products.js"></script>
-  <script src="js/results.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script src="js/results.js"></script>
 </body>
 </html>

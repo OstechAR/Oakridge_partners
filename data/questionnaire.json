@@ -17,7 +17,7 @@
   {
     "id": "timeline",
     "question": "When do you need this in place?",
-    "helper": "This helps us prioritize what to show first.",
+    "helper": "If you’re just exploring, we lead with explanations instead of products.",
     "type": "radio",
     "options": [
       "Right away",
@@ -28,7 +28,7 @@
   {
     "id": "situation",
     "question": "Which best describes your situation?",
-    "helper": "We use this to filter out products that won't fit.",
+    "helper": "This can add a category you didn’t think to pick.",
     "type": "radio",
     "options": [
       "Building credit from scratch",

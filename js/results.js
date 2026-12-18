@@ -1,69 +1,79 @@
-/* Reads the questionnaire answers out of localStorage, maps them to
-   product categories via data/categories.json, and renders matching
-   products. This is informational matching based on stated interests,
-   not personalized financial advice — see disclosure.html. */
+/* Reads the saved questionnaire answers, maps them to product categories
+   with data/categories.json, and shows the matching products one category
+   at a time. Each category also links to the Praxis piece and written
+   guide that explain it. This is matching on stated interests, not
+   personalized financial advice — see disclosure.html. */
 
 (function () {
-  const grid = document.getElementById("results-grid");
+  const out = document.getElementById("results");
   const summary = document.getElementById("results-summary");
-  const emptyLink = document.getElementById("results-empty-retake");
-
   init();
 
   async function init() {
-    const raw = localStorage.getItem("oakridge_answers");
+    let answers = null;
+    try { answers = JSON.parse(localStorage.getItem("oakridge_answers")); } catch (e) {}
+    if (!answers || typeof answers !== "object") return showNoAnswers();
 
-    if (!raw) {
-      showNoAnswers();
-      return;
-    }
-
-    let answers;
-    try {
-      answers = JSON.parse(raw);
-    } catch {
-      showNoAnswers();
-      return;
-    }
-
-    const [categoryMap, allProducts] = await Promise.all([
+    const [categoryMap, products, articles] = await Promise.all([
       loadJSON("data/categories.json"),
       getAllProducts(),
+      loadJSON("data/articles.json"),
     ]);
-
-    if (!categoryMap || !allProducts.length) {
-      grid.innerHTML = `<div class="empty-state"><h3>Something went wrong loading results</h3><p>Please try retaking the questionnaire.</p></div>`;
+    if (!categoryMap) {
+      out.innerHTML = `<div class="notice"><h2>The results didn’t load</h2><p>Please refresh the page.</p></div>`;
       return;
     }
 
-    const matchedCategories = new Set();
-    Object.values(answers).flat().forEach((answer) => {
-      (categoryMap[answer] || []).forEach((cat) => matchedCategories.add(cat));
-    });
+    const given = Object.values(answers).flat().filter((a) => typeof a === "string");
+    const cats = categoriesForAnswers(given, categoryMap);
+    if (!cats.length) return showNoAnswers();
 
-    const matches = allProducts.filter((p) => matchedCategories.has(p.category));
+    // Someone who is only exploring gets the explanation before the products.
+    const exploring = (answers.timeline || []).includes("Just exploring options");
+    const total = products.filter((p) => cats.includes(p.category)).length;
 
-    renderSummary(answers, matchedCategories.size);
-    renderProductGrid(grid, matches);
+    const shown = [...(answers.goals || []), ...(answers.situation || [])];
+    summary.innerHTML = `
+      <p class="lede">${total
+        ? `${total} ${total === 1 ? "product" : "products"} across ${cats.length} ${cats.length === 1 ? "category" : "categories"}, from what you told us.`
+        : "We don’t list a partner for this yet. Here is how to think it through instead."}</p>
+      <div class="answers">${shown.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}<a class="text-link" href="questionnaire.html">Change answers</a></div>
+      ${total ? `<p class="disclose">Some of these links pay Oakridge Partners a commission if you sign up. It doesn’t change your price, and it doesn’t decide what appears here. <a href="disclosure.html">Read the disclosure</a>.</p>` : ""}
+      ${exploring && total ? `<p class="fine" style="margin-top:16px">You said you’re just exploring, so each section starts with the explanation.</p>` : ""}`;
+
+    out.innerHTML = cats.map((cat) => {
+      const list = products.filter((p) => p.category === cat);
+      const label = labelForCategory(cat);
+      const offers = list.length
+        ? `<div class="products">${list.map(productCardHTML).join("")}</div>`
+        : `<p class="none">We don’t list any ${esc(singularForCategory(cat))} partners yet, and we’d rather show nothing than something we haven’t looked at properly.</p>`;
+      const learn = understandHTML(cat, articles || []);
+      return `<section class="cat" aria-labelledby="cat-${esc(cat)}">
+        <div class="cat-head"><h2 id="cat-${esc(cat)}">${esc(label)}</h2>${list.length ? `<span>${list.length} listed</span>` : ""}</div>
+        ${exploring || !list.length ? learn + offers : offers + learn}
+      </section>`;
+    }).join("");
   }
 
-  function renderSummary(answers, categoryCount) {
-    const goals = answers.goals || [];
-    const goalText = goals.length
-      ? goals.map((g) => g.toLowerCase()).join(", ")
-      : "your answers";
-    summary.textContent = categoryCount
-      ? `Based on ${goalText}, here's what fits.`
-      : `We couldn't find a strong match — here's a broader look.`;
+  function understandHTML(cat, articles) {
+    const info = CATEGORIES[cat] || {};
+    const guide = articles.find((a) => a.slug === info.guide);
+    const rows = [];
+    if (info.praxis) {
+      rows.push(`<a class="row" href="${PRAXIS_URL}${esc(info.praxis.path)}"><span class="tag p">Praxis</span><span><b>${esc(info.praxis.title)}</b><br><span>${esc(info.praxis.note)}</span></span></a>`);
+    }
+    if (guide) {
+      rows.push(`<a class="row" href="guide.html?slug=${encodeURIComponent(guide.slug)}"><span class="tag">Guide</span><span><b>${esc(guide.title)}</b><br><span>${esc(guide.read_time || "")}</span></span></a>`);
+    }
+    return rows.length ? `<div class="understand"><h3>Understand it first</h3><div class="rows">${rows.join("")}</div></div>` : "";
   }
 
   function showNoAnswers() {
-    summary.textContent = "";
-    grid.innerHTML = `
-      <div class="empty-state">
-        <h3>No answers found</h3>
-        <p>It looks like you haven't completed the questionnaire yet, or your answers expired.</p>
-      </div>`;
-    if (emptyLink) emptyLink.style.display = "inline-flex";
+    summary.innerHTML = "";
+    out.innerHTML = `<div class="notice">
+      <h2>No answers found</h2>
+      <p>You haven’t finished the questionnaire in this browser yet, or its saved answers were cleared.</p>
+      <div class="actions"><a class="btn primary" href="questionnaire.html">Start the questionnaire</a></div>
+    </div>`;
   }
 })();

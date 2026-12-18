@@ -1,245 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <!-- Consent defaults — must run before the GA tag loads.
-       Blocks analytics storage until the visitor accepts the cookie banner. -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',
-      'ad_storage': 'denied'
-    });
-    try {
-      if (localStorage.getItem('oakridge_cookie_consent') === 'accepted') {
-        gtag('consent', 'update', { 'analytics_storage': 'granted' });
-      }
-    } catch (e) {}
-  </script>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE2NVQL136"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-HE2NVQL136');
-  </script>
-  <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7467665-f279-40eb-b6ce-30080243e53a1.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oakridge Partners — Find the right financial product, faster</title>
-  <meta name="description" content="Answer a short questionnaire and see the credit, insurance, banking, and lending products that actually fit your situation." />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/cards.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oakridge Partners: find the financial product that fits</title>
+<meta name="description" content="Answer three questions and see a short list of credit, banking, loan and insurance products that fit what you are trying to do. No account, no sales calls.">
+<meta property="og:title" content="Oakridge Partners: find the financial product that fits">
+<meta property="og:description" content="Answer three questions and see a short list of credit, banking, loan and insurance products that fit what you are trying to do. No account, no sales calls.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Analytics, off until the visitor accepts the cookie banner. -->
+<script src="js/analytics.js"></script>
+<!-- Impact affiliate link tracking -->
+<script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7467665-f279-40eb-b6ce-30080243e53a1.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
 </head>
 <body>
+<!-- The site bar and footer are built by js/main.js so every page matches. -->
+<header class="bar" data-site-header></header>
 
-  <header class="site-header">
-    <nav class="container nav">
-      <a class="nav-logo" href="index.html" aria-label="Oakridge Partners home">
-        <img src="images/logo.svg" alt="Oakridge Partners" />
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="learn.html">Learn</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="questionnaire.html" class="nav-cta">Get matched &rarr;</a></li>
+<main id="main">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Find what<br>fits.</h1>
+      <p class="lede">Tell us what you’re trying to do, and see a short list of financial products worth your time. No account, no sales calls.</p>
+      <div class="actions">
+        <a class="btn primary" href="questionnaire.html">Start the questionnaire</a>
+        <a class="btn" href="learn.html">Learn first</a>
+      </div>
+      <p class="facts"><span><b>3</b>questions</span><span><b>$0</b>to use</span><span><b>0</b>answers leave your device</span></p>
+    </div>
+    <div class="stage" id="matcher">
+      <p class="q">What are you looking to do right now?</p>
+      <p class="hint">Three questions, about a minute.</p>
+      <a class="btn primary" href="questionnaire.html">Start the questionnaire</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="split">
+      <div>
+        <h2>Seven kinds of product, one short questionnaire</h2>
+        <p class="lede">Your answers point to categories, and you see what we list in each. Where we list nothing yet, we say so and explain the decision instead.</p>
+      </div>
+      <ul class="rows" id="cover">
+        <li><b>Credit</b><span class="desc">Score tracking, and tools for building or rebuilding credit.</span></li>
+        <li><b>Credit cards</b><span class="desc">Rewards, fees and interest rates, compared.</span></li>
+        <li><b>Banking</b><span class="desc">No-fee everyday accounts and better savings rates.</span></li>
+        <li><b>Loans</b><span class="desc">Personal and auto loans, including for consolidating debt.</span></li>
+        <li><b>Mortgages</b><span class="desc">Buying, renewing or refinancing a home.</span></li>
+        <li><b>Insurance</b><span class="desc">Home and auto cover.</span></li>
+        <li><b>Business</b><span class="desc">Capital and services for a small business.</span></li>
       </ul>
-    </nav>
-  </header>
+    </div>
+  </section>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">A financial matching service</p>
-          <h1>Find the right financial product without reading forty of them.</h1>
-          <p class="hero-lede">Tell us what you're trying to do — build credit, get insured, refinance a home — and we'll show you the products worth your time. No accounts, no pressure, no sales calls.</p>
-          <div class="hero-actions">
-            <a href="questionnaire.html" class="btn btn-primary">Start the questionnaire &rarr;</a>
-            <a href="learn.html" class="btn btn-secondary">Browse without answering</a>
-          </div>
-          <div class="hero-stats">
-            <div>
-              <span class="stat-num">3&nbsp;min</span>
-              <span class="stat-label">Average time to complete</span>
-            </div>
-            <div>
-              <span class="stat-num">7</span>
-              <span class="stat-label">Categories covered</span>
-            </div>
-            <div>
-              <span class="stat-num">$0</span>
-              <span class="stat-label">Cost to use</span>
-            </div>
-          </div>
-        </div>
+  <section class="section">
+    <div class="section-head"><h2>How it works</h2></div>
+    <ol class="steps">
+      <li><span class="n" aria-hidden="true"><i class="blk g"></i><i class="blk o"></i><i class="blk o"></i></span>
+        <h3>Answer three questions</h3>
+        <p>What you want to do, when, and where you’re starting from. It takes about a minute.</p></li>
+      <li><span class="n" aria-hidden="true"><i class="blk g"></i><i class="blk g"></i><i class="blk o"></i></span>
+        <h3>We match the categories</h3>
+        <p>Your answers map to product categories. You see nothing you didn’t ask about.</p></li>
+      <li><span class="n" aria-hidden="true"><i class="blk g"></i><i class="blk g"></i><i class="blk g"></i></span>
+        <h3>Compare, then decide</h3>
+        <p>A short list, with an explanation beside each category. The choice stays yours.</p></li>
+    </ol>
+  </section>
 
-        <div>
-          <svg class="hero-rings" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concentric rings representing growth, with markers for each product category">
-            <circle cx="210" cy="210" r="190" fill="none" stroke="var(--oak-line)" stroke-width="1"/>
-            <circle cx="210" cy="210" r="152" fill="none" stroke="var(--oak-sage)" stroke-width="1" opacity="0.5"/>
-            <circle cx="210" cy="210" r="114" fill="none" stroke="var(--oak-amber)" stroke-width="1.4" opacity="0.65"/>
-            <circle cx="210" cy="210" r="76" fill="none" stroke="var(--oak-amber)" stroke-width="1.6" opacity="0.85"/>
-            <circle cx="210" cy="210" r="38" fill="none" stroke="var(--oak-forest)" stroke-width="1.8"/>
-            <circle cx="210" cy="210" r="6" fill="var(--oak-forest)"/>
-
-            <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--oak-forest-light)">
-              <circle cx="210" cy="20" r="3" fill="var(--oak-amber)"/>
-              <text x="220" y="24">Credit</text>
-
-              <circle cx="380" cy="130" r="3" fill="var(--oak-amber)"/>
-              <text x="330" y="115" text-anchor="end">Insurance</text>
-
-              <circle cx="380" cy="300" r="3" fill="var(--oak-amber)"/>
-              <text x="330" y="315" text-anchor="end">Mortgages</text>
-
-              <circle cx="210" cy="400" r="3" fill="var(--oak-amber)"/>
-              <text x="220" y="398">Loans</text>
-
-              <circle cx="40" cy="300" r="3" fill="var(--oak-amber)"/>
-              <text x="52" y="315">Banking</text>
-
-              <circle cx="40" cy="130" r="3" fill="var(--oak-amber)"/>
-              <text x="52" y="115">Business</text>
-            </g>
-          </svg>
+  <section class="section">
+    <div class="split">
+      <div>
+        <div class="by-praxis"><svg viewBox="-1 -1 2 2" aria-hidden="true"><circle r="1" fill="#D4AF37"/><circle r=".865" fill="none" stroke="#000" stroke-opacity=".38" stroke-width=".035"/><circle r=".785" fill="none" stroke="#000" stroke-opacity=".28" stroke-width=".02"/><path fill="#000" fill-rule="evenodd" d="M-.48 .61H-.245V.165H.095A.375 .38 0 0 0 .095-.595H-.48ZM-.245-.378H.135V-.055H-.245Z"/></svg><b>Praxis</b><span>by Oakridge</span></div>
+        <h2>Understand it before you pick one</h2>
+        <p class="lede">Praxis is where Oakridge explains how money works: short videos, pieces you move through at your own speed, and a calculator that shows where every payment goes.</p>
+        <div class="actions">
+          <a class="btn primary" href="learn.html">See what there is to learn</a>
+          <a class="btn out" href="https://praxis.oakridgepartners.ca/">Go to Praxis</a>
         </div>
       </div>
-    </section>
+      <div id="praxis-latest"></div>
+    </div>
+  </section>
 
-    <hr class="divider" />
-
-    <section>
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">What we cover</p>
-          <h2>Seven categories, one questionnaire</h2>
-        </div>
-        <div class="chip-grid">
-          <div class="chip-card">
-            <div class="ring-icon">
-              <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--oak-amber)" stroke-width="1.4"/><circle cx="17" cy="17" r="8" fill="none" stroke="var(--oak-forest)" stroke-width="1.4"/></svg>
-            </div>
-            <h3>Credit</h3>
-            <p>Free score tracking and tools for building or repairing credit.</p>
-          </div>
-          <div class="chip-card">
-            <div class="ring-icon">
-              <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--oak-amber)" stroke-width="1.4"/><circle cx="17" cy="17" r="8" fill="none" stroke="var(--oak-forest)" stroke-width="1.4"/></svg>
-            </div>
-            <h3>Credit cards</h3>
-            <p>Compare rewards, fees, and interest rates side by side.</p>
-          </div>
-          <div class="chip-card">
-            <div class="ring-icon">
-              <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--oak-amber)" stroke-width="1.4"/><circle cx="17" cy="17" r="8" fill="none" stroke="var(--oak-forest)" stroke-width="1.4"/></svg>
-            </div>
-            <h3>Insurance</h3>
-            <p>Home and auto quotes without the cold-call follow-up.</p>
-          </div>
-          <div class="chip-card">
-            <div class="ring-icon">
-              <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--oak-amber)" stroke-width="1.4"/><circle cx="17" cy="17" r="8" fill="none" stroke="var(--oak-forest)" stroke-width="1.4"/></svg>
-            </div>
-            <h3>Mortgages</h3>
-            <p>See today's rates from multiple lenders in one place.</p>
-          </div>
-          <div class="chip-card">
-            <div class="ring-icon">
-              <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--oak-amber)" stroke-width="1.4"/><circle cx="17" cy="17" r="8" fill="none" stroke="var(--oak-forest)" stroke-width="1.4"/></svg>
-            </div>
-            <h3>Loans</h3>
-            <p>Personal loans for consolidating debt or covering a gap.</p>
-          </div>
-          <div class="chip-card">
-            <div class="ring-icon">
-              <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--oak-amber)" stroke-width="1.4"/><circle cx="17" cy="17" r="8" fill="none" stroke="var(--oak-forest)" stroke-width="1.4"/></svg>
-            </div>
-            <h3>Banking</h3>
-            <p>No-fee everyday accounts and better savings rates.</p>
-          </div>
-        </div>
+  <section class="section">
+    <div class="split">
+      <div>
+        <h2>How we make money</h2>
+        <p class="lede">Some products we list pay us a commission if you sign up through our link. It doesn’t change the price you pay.</p>
       </div>
-    </section>
-
-    <section class="tight">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How it works</p>
-          <h2>Three steps, in order</h2>
+      <div>
+        <p class="lede" style="color:var(--white)">We don’t rank by who pays more, and what you see is decided by your answers alone.</p>
+        <div class="actions">
+          <a class="btn primary" href="questionnaire.html">Start the questionnaire</a>
+          <a class="btn" href="disclosure.html">Read the disclosure</a>
         </div>
-        <div class="steps">
-          <div class="step">
-            <div class="step-ring">01</div>
-            <h3>Answer a few questions</h3>
-            <p>Tell us your goals, your timeline, and your current situation. Takes about three minutes.</p>
-          </div>
-          <div class="step">
-            <div class="step-ring">02</div>
-            <h3>We match categories</h3>
-            <p>Your answers map to relevant product categories — nothing you didn't ask about.</p>
-          </div>
-          <div class="step">
-            <div class="step-ring">03</div>
-            <h3>Compare and choose</h3>
-            <p>See a short, relevant list of products and decide for yourself. We don't push a single option.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="cta-band">
-          <div>
-            <h2>Ready to see what fits?</h2>
-            <p>No account required. Your answers stay on this device.</p>
-          </div>
-          <a href="questionnaire.html" class="btn btn-primary">Start the questionnaire &rarr;</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="disclosure-bar">
-    Oakridge Partners may earn a commission from some links on this site. <a href="disclosure.html">Read our disclosure</a>.
-  </div>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <img src="images/logo.svg" alt="Oakridge Partners" style="height:28px; margin-bottom: 14px;" />
-          <p style="font-size:0.88rem; color: var(--oak-forest-light); max-width: 34ch;">Straightforward matching for everyday financial decisions.</p>
-        </div>
-        <div>
-          <h4>Site</h4>
-          <ul>
-            <li><a href="questionnaire.html">Get matched</a></li>
-            <li><a href="learn.html">Learn</a></li>
-            <li><a href="about.html">About</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="disclosure.html">Disclosure</a></li>
-            <li><a href="privacy.html">Privacy policy</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer-note">Oakridge Partners provides general information to help you compare financial products. We are not a bank, lender, insurer, or licensed financial advisor, and nothing on this site is personalized financial advice. Always review a product's full terms before applying.</p>
-      <div class="footer-bottom">
-        <span>&copy; <span data-year></span> Oakridge Partners</span>
-        <span>Made for the web, hosted on GitHub Pages</span>
       </div>
     </div>
-  </footer>
+  </section>
+</div>
+</main>
 
-  <script src="js/utils.js"></script>
-  <script src="js/main.js"></script>
+<footer class="foot" data-site-footer></footer>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script src="data/praxis-snapshot.js"></script>
+<script src="js/praxis.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

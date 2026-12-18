@@ -1,11 +1,8 @@
-/* Shared helpers. No dependencies, safe to load on every page. */
+/* Shared helpers. No dependencies, loaded on every page. */
 
-function formatDate(date = new Date()) {
-  return new Intl.DateTimeFormat("en-CA", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(date);
+/** Escape text before putting it into HTML. */
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
 function capitalize(str) {
@@ -17,16 +14,18 @@ function getQueryParameter(name) {
   return new URLSearchParams(window.location.search).get(name);
 }
 
-function shuffleArray(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
+/** "a", "a and b", "a, b and c" */
+function joinList(items) {
+  if (items.length < 3) return items.join(" and ");
+  return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
 }
 
-/** Fetch and parse a JSON file from /data, with a friendly console error on failure. */
+/** n blocks of one kind: 'g' gold, 'b' blue, 'w' white, 'o' outline. */
+function blocksHTML(kind, n) {
+  return Array.from({ length: n }, () => `<i class="blk ${kind}"></i>`).join("");
+}
+
+/** Fetch and parse a JSON file from /data. Returns null on failure. */
 async function loadJSON(path) {
   try {
     const res = await fetch(path);
