@@ -1,58 +1,76 @@
-/* Powers both learn.html (listing) and guide.html (single article).
-   Which one runs is decided by which container is present on the page. */
+/* Powers learn.html (Praxis content plus the list of written guides) and
+   guide.html (one guide). Which part runs depends on what the page holds. */
 
 (function () {
-  document.addEventListener("DOMContentLoaded", async () => {
-    const listContainer = document.getElementById("learn-grid");
-    const articleContainer = document.getElementById("guide-shell");
+  /* ---------- Learn: what Praxis has published ---------- */
+  const praxisSlot = document.getElementById("praxis-content");
+  if (praxisSlot) {
+    Praxis.onContent((c) => {
+      const pieces = [...Praxis.newestFirst(c.interactives), ...Praxis.notYet(c.interactives)];
+      const videos = [...Praxis.newestFirst(c.videos), ...Praxis.notYet(c.videos)];
+      const tool = c.tools.find((t) => t.features);
+      praxisSlot.innerHTML = `
+        ${pieces.length ? `<section class="group">
+          <div class="section-head"><h2>Interactive</h2><a class="text-link out" href="${Praxis.URL}#/interactive">All interactive pieces</a></div>
+          <div class="pieces">${pieces.map(Praxis.pieceCard).join("")}</div>
+        </section>` : ""}
+        ${videos.length ? `<section class="group">
+          <div class="section-head"><h2>Videos</h2><a class="text-link out" href="${Praxis.URL}#/library">The full library</a></div>
+          <div class="shelf">${videos.map(Praxis.videoCard).join("")}</div>
+        </section>` : ""}
+        ${tool ? `<section class="section">
+          <div class="split">
+            <div>
+              <h2>${esc(tool.heading || tool.label)}</h2>
+              ${tool.blurb ? `<p class="lede">${esc(tool.blurb)}</p>` : ""}
+              <div class="actions"><a class="btn primary out" href="${Praxis.URL}#/${encodeURIComponent(tool.id)}">Open the ${esc(String(tool.label).toLowerCase())}</a></div>
+            </div>
+            <ul class="rows">${tool.features.map(([n, d]) => `<li><b>${esc(n)}</b><span class="desc">${esc(d)}</span></li>`).join("")}</ul>
+          </div>
+        </section>` : ""}`;
+    });
+  }
 
-    const articles = await loadJSON("data/articles.json");
-    if (!articles) return;
+  /* ---------- Written guides ---------- */
+  const list = document.getElementById("guide-list");
+  const article = document.getElementById("guide");
+  if (!list && !article) return;
 
-    if (listContainer) renderList(listContainer, articles);
-    if (articleContainer) renderGuide(articleContainer, articles);
+  loadJSON("data/articles.json").then((articles) => {
+    if (!articles) articles = [];
+    if (list) renderList(articles);
+    if (article) renderGuide(articles);
   });
 
-  function renderList(container, articles) {
-    if (!articles.length) {
-      container.innerHTML = `<div class="empty-state"><h3>No guides yet</h3><p>Check back soon.</p></div>`;
-      return;
-    }
-    container.innerHTML = articles.map(guideCardHTML).join("");
+  function renderList(articles) {
+    list.innerHTML = articles.length
+      ? articles.map((a) => `<a class="row" href="guide.html?slug=${encodeURIComponent(a.slug)}">
+          <b>${esc(a.title)}</b><span class="desc">${esc(a.excerpt || "")}</span>
+          <span class="side">${esc(labelForCategory(a.category))}${a.read_time ? " · " + esc(a.read_time) : ""}</span></a>`).join("")
+      : `<p class="notice">No guides yet.</p>`;
   }
 
-  function guideCardHTML(article) {
-    return `
-      <a class="chip-card" href="guide.html?slug=${encodeURIComponent(article.slug)}" style="text-decoration:none; color: inherit; display:block;">
-        <p class="eyebrow" style="margin-bottom: 10px;">${labelForCategory(article.category)}</p>
-        <h3>${article.title}</h3>
-        <p>${article.excerpt || ""}</p>
-        ${article.read_time ? `<p style="margin-top:10px; font-family: var(--font-mono); font-size:0.72rem; color: var(--oak-sage);">${article.read_time}</p>` : ""}
-      </a>
-    `;
-  }
-
-  function renderGuide(container, articles) {
-    const slug = getQueryParameter("slug");
-    const article = articles.find((a) => a.slug === slug);
-
-    if (!article) {
-      container.innerHTML = `
-        <a class="article-back" href="learn.html">&larr; Back to Learn</a>
-        <div class="empty-state">
-          <h3>Guide not found</h3>
-          <p>It may have been moved or renamed.</p>
-        </div>`;
+  function renderGuide(articles) {
+    const a = articles.find((x) => x.slug === getQueryParameter("slug"));
+    const back = `<a class="back" href="learn.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Learn</a>`;
+    if (!a) {
+      document.title = "Guide not found | Oakridge Partners";
+      article.innerHTML = `${back}<div class="notice"><h2>Guide not found</h2><p>It may have been moved or renamed.</p>
+        <div class="actions"><a class="btn primary" href="learn.html">See all guides</a></div></div>`;
       return;
     }
-
-    document.title = `${article.title} — Oakridge Partners`;
-
-    container.innerHTML = `
-      <a class="article-back" href="learn.html">&larr; Back to Learn</a>
-      <p class="article-meta">${labelForCategory(article.category)}${article.read_time ? " &middot; " + article.read_time : ""}</p>
-      <h1>${article.title}</h1>
-      <div class="article-body">${article.content || ""}</div>
-    `;
+    document.title = `${a.title} | Oakridge Partners`;
+    const info = CATEGORIES[a.category] || {};
+    // a.content is HTML written by us in data/articles.json.
+    article.innerHTML = `${back}
+      <h1>${esc(a.title)}</h1>
+      <p class="when">${esc(labelForCategory(a.category))}${a.read_time ? " · " + esc(a.read_time) : ""}</p>
+      <div class="body">${a.content || ""}</div>
+      <div class="next">
+        ${info.praxis ? `<div class="understand"><h3>Keep going on Praxis</h3><div class="rows">
+          <a class="row" href="${PRAXIS_URL}${esc(info.praxis.path)}"><span class="tag p">Praxis</span><span><b>${esc(info.praxis.title)}</b><br><span>${esc(info.praxis.note)}</span></span></a>
+        </div></div>` : ""}
+        <div class="actions"><a class="btn primary" href="questionnaire.html">See what fits you</a><a class="btn" href="learn.html">More to learn</a></div>
+      </div>`;
   }
 })();

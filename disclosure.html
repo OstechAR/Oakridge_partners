@@ -1,85 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <!-- Consent defaults — must run before the GA tag loads.
-       Blocks analytics storage until the visitor accepts the cookie banner. -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',
-      'ad_storage': 'denied'
-    });
-    try {
-      if (localStorage.getItem('oakridge_cookie_consent') === 'accepted') {
-        gtag('consent', 'update', { 'analytics_storage': 'granted' });
-      }
-    } catch (e) {}
-  </script>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE2NVQL136"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-HE2NVQL136');
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Disclosure — Oakridge Partners</title>
-  <meta name="description" content="How Oakridge Partners earns money and what our recommendations do and don't mean." />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Disclosure | Oakridge Partners</title>
+<meta name="description" content="How Oakridge Partners earns money and what our recommendations do and don't mean.">
+<meta property="og:title" content="Disclosure | Oakridge Partners">
+<meta property="og:description" content="How Oakridge Partners earns money and what our recommendations do and don't mean.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Analytics, off until the visitor accepts the cookie banner. -->
+<script src="js/analytics.js"></script>
 </head>
 <body>
+<!-- The site bar and footer are built by js/main.js so every page matches. -->
+<header class="bar" data-site-header></header>
 
-  <header class="site-header">
-    <nav class="container nav">
-      <a class="nav-logo" href="index.html" aria-label="Oakridge Partners home">
-        <img src="images/logo.svg" alt="Oakridge Partners" />
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="learn.html">Learn</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="questionnaire.html" class="nav-cta">Get matched &rarr;</a></li>
-      </ul>
-    </nav>
-  </header>
+<main id="main">
+<article class="wrap narrow prose">
+  <header class="page-head" style="padding-bottom:0"><h1>Affiliate &amp; educational disclosure</h1><p class="when">Last updated 2026</p></header>
+  <div class="body">
+    <h2>This is not financial advice</h2>
+    <p>Oakridge Partners is an educational and comparison resource. We are not a bank, lender, insurance broker, or licensed financial advisor. Nothing on this site — including questionnaire results — is personalized financial, legal, or tax advice. Product matches are based only on the categories you select; we do not evaluate your creditworthiness, income, or eligibility. Always review a product's full terms and conditions directly with the provider before applying.</p>
 
-  <main>
-    <section class="tight">
-      <div class="container" style="max-width: 720px;">
-        <p class="eyebrow">Disclosure</p>
-        <h1 style="margin: 12px 0 20px;">Affiliate &amp; educational disclosure</h1>
-        <p style="color: var(--oak-sage); font-size: 0.9rem;">Last updated <span data-year></span></p>
+    <h2>How we make money</h2>
+    <p>Some links on this site are affiliate links. If you sign up for or purchase a product through one of these links, Oakridge Partners may receive a commission from the provider, at no additional cost to you. This does not influence which categories your questionnaire answers map to, and it does not change the price, rate, or terms you're offered.</p>
 
-        <h2 style="margin-top: 34px;">This is not financial advice</h2>
-        <p>Oakridge Partners is an educational and comparison resource. We are not a bank, lender, insurance broker, or licensed financial advisor. Nothing on this site — including questionnaire results — is personalized financial, legal, or tax advice. Product matches are based only on the categories you select; we do not evaluate your creditworthiness, income, or eligibility. Always review a product's full terms and conditions directly with the provider before applying.</p>
+    <h2>Product accuracy</h2>
+    <p>Rates, terms, and offers change often and are set by the providers themselves, not by us. We do our best to keep listings current, but you should confirm details on the provider's own site before making a decision.</p>
 
-        <h2 style="margin-top: 34px;">How we make money</h2>
-        <p>Some links on this site are affiliate links. If you sign up for or purchase a product through one of these links, Oakridge Partners may receive a commission from the provider, at no additional cost to you. This does not influence which categories your questionnaire answers map to, and it does not change the price, rate, or terms you're offered.</p>
+    <h2>Questions</h2>
+    <p>If anything on this page is unclear, or you believe a listing is inaccurate, please reach out — contact details are on our <a href="about.html">About</a> page.</p>
+  </div>
+</article>
+</main>
 
-        <h2 style="margin-top: 34px;">Product accuracy</h2>
-        <p>Rates, terms, and offers change often and are set by the providers themselves, not by us. We do our best to keep listings current, but you should confirm details on the provider's own site before making a decision.</p>
+<footer class="foot" data-site-footer></footer>
 
-        <h2 style="margin-top: 34px;">Questions</h2>
-        <p>If anything on this page is unclear, or you believe a listing is inaccurate, please reach out — contact details are on our <a href="about.html" style="color: var(--oak-amber-dark);">About</a> page.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>&copy; <span data-year></span> Oakridge Partners</span>
-        <a href="index.html" style="text-decoration:none;">Back to home</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/utils.js"></script>
-  <script src="js/main.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

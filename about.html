@@ -1,81 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <!-- Consent defaults — must run before the GA tag loads.
-       Blocks analytics storage until the visitor accepts the cookie banner. -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',
-      'ad_storage': 'denied'
-    });
-    try {
-      if (localStorage.getItem('oakridge_cookie_consent') === 'accepted') {
-        gtag('consent', 'update', { 'analytics_storage': 'granted' });
-      }
-    } catch (e) {}
-  </script>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE2NVQL136"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-HE2NVQL136');
-  </script>
-  <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7467665-f279-40eb-b6ce-30080243e53a1.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — Oakridge Partners</title>
-  <meta name="description" content="What Oakridge Partners is and how we choose which products to show." />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About | Oakridge Partners</title>
+<meta name="description" content="What Oakridge Partners is, how we choose which products to show, and how we make money.">
+<meta property="og:title" content="About | Oakridge Partners">
+<meta property="og:description" content="What Oakridge Partners is, how we choose which products to show, and how we make money.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Analytics, off until the visitor accepts the cookie banner. -->
+<script src="js/analytics.js"></script>
+<!-- Impact affiliate link tracking -->
+<script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7467665-f279-40eb-b6ce-30080243e53a1.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
 </head>
 <body>
+<!-- The site bar and footer are built by js/main.js so every page matches. -->
+<header class="bar" data-site-header></header>
 
-  <header class="site-header">
-    <nav class="container nav">
-      <a class="nav-logo" href="index.html" aria-label="Oakridge Partners home">
-        <img src="images/logo.svg" alt="Oakridge Partners" />
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="learn.html">Learn</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
-        <li><a href="questionnaire.html" class="nav-cta">Get matched &rarr;</a></li>
-      </ul>
-    </nav>
-  </header>
+<main id="main">
+<article class="wrap narrow prose">
+  <header class="page-head" style="padding-bottom:0"><h1>Fewer tabs, better decisions</h1></header>
+  <div class="body">
+    <p>Oakridge Partners started from a simple frustration: comparing financial products means opening a dozen tabs, reading a dozen fee schedules, and still not being sure you picked well.</p>
+    <p>We built a short questionnaire that narrows the field to what’s relevant to your situation, then gets out of the way. You still make the decision. We just save you the search.</p>
 
-  <main>
-    <section class="tight">
-      <div class="container" style="max-width: 720px;">
-        <p class="eyebrow">About</p>
-        <h1 style="margin: 12px 0 20px;">Fewer tabs, better decisions</h1>
-        <p style="font-size: 1.05rem; color: var(--oak-forest-light);">Oakridge Partners started from a simple frustration: comparing financial products means opening a dozen tabs, reading a dozen fee schedules, and still not being sure you picked well.</p>
-        <p>We built a short questionnaire that narrows the field to what's actually relevant to your situation — then gets out of the way. You still make the decision. We just save you the search.</p>
+    <h2>How we choose what to show</h2>
+    <p>Products are grouped into categories: credit, credit cards, banking, loans, mortgages, insurance and business services. Your questionnaire answers map to one or more of those categories, and we show the products we list in each. We don’t rank by which pays us more, and we don’t hide options that pay us nothing.</p>
 
-        <h2 style="margin-top: 44px;">How we choose what to show</h2>
-        <p>Products are grouped into categories — credit, credit cards, insurance, mortgages, loans, banking, and business services. Your questionnaire answers map to one or more of those categories, and we show products from that category. We don't rank by which pays us more, and we don't hide options that pay us nothing.</p>
+    <h2>How we make money</h2>
+    <p>Some of the products we list pay us a referral commission if you sign up through our link. It doesn’t change the price you pay. Full details are in our <a href="disclosure.html">disclosure</a>.</p>
 
-        <h2 style="margin-top: 34px;">How we make money</h2>
-        <p>Some of the products we list pay us a referral commission if you sign up through our link. It doesn't change the price you pay. Full details are in our <a href="disclosure.html" style="color: var(--oak-amber-dark);">disclosure</a>.</p>
-      </div>
-    </section>
-  </main>
+    <h2>Praxis by Oakridge</h2>
+    <p>Choosing well starts with understanding what you’re choosing. Praxis is our education side: short, visual explanations of how money works, interactive pieces you move through at your own speed, and a free calculator. It is education, not advice, and it doesn’t sell anything.</p>
+    <p class="actions"><a class="btn primary" href="questionnaire.html">Start the questionnaire</a><a class="btn out" href="https://praxis.oakridgepartners.ca/">Go to Praxis</a></p>
+  </div>
+</article>
+</main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>&copy; <span data-year></span> Oakridge Partners</span>
-        <a href="index.html" style="text-decoration:none;">Back to home</a>
-      </div>
-    </div>
-  </footer>
+<footer class="foot" data-site-footer></footer>
 
-  <script src="js/utils.js"></script>
-  <script src="js/main.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

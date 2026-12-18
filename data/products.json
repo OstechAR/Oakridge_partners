@@ -5,7 +5,6 @@
     "category": "credit",
     "tagline": "Free credit score, no impact to your rating.",
     "description": "Check your Equifax score as often as you like and get suggestions for raising it.",
-    "image": "images/products/placeholder-product.svg",
     "cta": "Check your score",
     "affiliate": "https://cmi.rocks/go/6a6a3eb2d2bac"
   },
@@ -13,39 +12,36 @@
     "id": 2,
     "name": "Neo Financial",
     "category": "banking",
-    "tagline": "No fee daily banking and credit building!",
-    "description": "Open a no fee chequing account and build your credit with a guaranteed prepaid MasterCard today!",
-    "image": "images/products/placeholder-product.svg",
-    "cta": "Open an Account",
+    "tagline": "No-fee daily banking and credit building.",
+    "description": "Open a no-fee chequing account and build your credit with a guaranteed prepaid Mastercard.",
+    "cta": "Open an account",
     "affiliate": "https://neo.cc/refer/Z9G4K7H8&utm_source=referral&utm_channel=customer",
     "features": [
-     "No monthly fees",
-     "High interest savings options",
-     "Free Interac e-Transfers"
-   ]
+      "No monthly fees",
+      "High interest savings options",
+      "Free Interac e-Transfers"
+    ]
   },
   {
     "id": 3,
     "name": "Simplii Financial",
     "category": "banking",
-    "tagline": "No fee daily banking with competitive savings interest!",
-    "description": "Get a signing bonus when you open a high-interest savings and chequing account!",
-    "image": "images/products/placeholder-product.svg",
-    "cta": "Open an Account",
+    "tagline": "No-fee daily banking with competitive savings interest.",
+    "description": "Get a signing bonus when you open a high-interest savings and chequing account.",
+    "cta": "Open an account",
     "affiliate": "https://blue.mbsy.co/7hcPLJ",
     "features": [
-     "No monthly fees",
-     "High interest savings options",
-     "Free Interac e-Transfers"
-   ]
+      "No monthly fees",
+      "High interest savings options",
+      "Free Interac e-Transfers"
+    ]
   },
   {
     "id": 4,
     "name": "Rate Genie Personal Loan",
     "category": "loans",
-    "tagline": "Side by side personal loan comparison",
+    "tagline": "Side-by-side personal loan comparison.",
     "description": "Compare fixed and variable rates from multiple lenders without visiting a branch.",
-    "image": "images/products/placeholder-product.svg",
     "cta": "See today's rates",
     "affiliate": "https://cmi.rocks/go/6a75fd6200f57"
   },
@@ -55,53 +51,48 @@
     "category": "loans",
     "tagline": "Personal loans built to help you exit high-interest debt.",
     "description": "Fixed monthly payments and no prepayment penalties for borrowers rebuilding their credit.",
-    "image": "images/products/placeholder-product.svg",
     "cta": "Explore loans",
     "affiliate": "https://cmi.rocks/go/6a6a3ec991328"
   },
   {
-   "id": 6,
-   "name": "Wealthsimple",
-   "category": "banking",
-   "tagline": "No-fee daily banking and investment platform",
-   "description": "Everyday banking and investments! Open and fund a chequing account within 30 days for an exclusive bonus!",
-   "image": "images/products/placeholder-product.svg",
-   "cta": "Open an account",
-   "affiliate": "https://wealthsimple.com/invite/L3PGTG",
-   "features": [
-     "No monthly fees",
-     "No fee investing",
-     "ATM fee refunds",
-     "Free Interac e-Transfers"
-   ]
+    "id": 6,
+    "name": "Wealthsimple",
+    "category": "banking",
+    "tagline": "No-fee daily banking and investing in one place.",
+    "description": "Everyday banking and investments. Open and fund a chequing account within 30 days for an exclusive bonus.",
+    "cta": "Open an account",
+    "affiliate": "https://wealthsimple.com/invite/L3PGTG",
+    "features": [
+      "No monthly fees",
+      "No fee investing",
+      "ATM fee refunds",
+      "Free Interac e-Transfers"
+    ]
   },
   {
     "id": 7,
     "name": "Abria Capital",
     "category": "business",
-    "tagline": "Capital, insurance, and administrative solutions for your business",
-    "description": "No online application. No robo calls. A personal experience for your specific story",
-    "image": "images/products/placeholder-product.svg",
-    "cta": "Contact Us",
+    "tagline": "Capital, insurance and administrative solutions for your business.",
+    "description": "No online application. No robocalls. A personal experience for your specific story.",
+    "cta": "Contact us",
     "affiliate": "mailto:ericfrancaturner@gmail.com?subject=Business loan inquiry"
   },
   {
     "id": 8,
     "name": "Honest Loans",
     "category": "loans",
-    "tagline": "Fast approval!",
-    "description": "Fast approval personal loans up to $50,000",
-    "image": "images/products/placeholder-product.svg",
-    "cta": "Apply Now",
-    "affiliate": "https://www.honestloans.net/?id=u67OGw00_7sRCRaXSOVi3zae_EbD3lF6WEZMcR7PQwI.&subId=[SUB_ID_VALUE]&subId2=[SUB_ID2_VALUE]&subId3=[clickId]&firstName=[firstName]&lastName=[lastName]&email=[email"
+    "tagline": "Fast approval.",
+    "description": "Fast-approval personal loans up to $50,000.",
+    "cta": "Apply now",
+    "affiliate": "https://www.honestloans.net/?id=u67OGw00_7sRCRaXSOVi3zae_EbD3lF6WEZMcR7PQwI."
   },
   {
     "id": 9,
     "name": "MyAutoApproval Loans",
     "category": "loans",
-    "tagline": "Side by side auto loan comparison",
+    "tagline": "Side-by-side auto loan comparison.",
     "description": "Compare fixed and variable rates from multiple lenders without visiting a branch.",
-    "image": "images/products/placeholder-product.svg",
     "cta": "See today's rates",
     "affiliate": "https://cmi.rocks/go/6a75fe9dbd4fe"
   }
