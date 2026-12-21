@@ -213,6 +213,20 @@ a.card:hover h3, a.piece:hover h3 { text-decoration: underline; text-underline-o
 .poster .blocks .blk { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.25); }
 .poster .blocks .blk.o { box-shadow: inset 0 0 0 1px var(--hairline); }
 .poster.pending .fig { color: var(--muted); }
+/* A Praxis video's own still image, in the same frame as a poster. */
+.poster.still { background: var(--surface); }
+.poster.still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.poster .len { position: absolute; right: 8px; bottom: 8px; padding: 1px 7px; border-radius: 6px; background: rgba(0,0,0,.8); font-size: 12px; line-height: 18px; font-weight: 500; }
+a.card:hover .poster, a.piece:hover .poster { border-color: var(--muted); }
+.films { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 20px; }
+.card.film h3 { font-size: 19px; line-height: 1.25; }
+.bands { display: grid; gap: 48px; }
+.band > a { display: block; text-decoration: none; }
+.band-title { font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+.kicker { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: var(--gold); }
+.kicker span { font-weight: 500; color: var(--muted); }
+@media (min-width: 560px) { .films { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .films { grid-template-columns: repeat(3, minmax(0, 1fr)); } .split.band { align-items: center; } }
 .pieces { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px 20px; }
 .piece { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; text-decoration: none; }
 .piece h3 { font-size: 20px; line-height: 1.25; }

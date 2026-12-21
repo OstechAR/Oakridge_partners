@@ -7,16 +7,28 @@
   if (praxisSlot) {
     Praxis.onContent((c) => {
       const pieces = [...Praxis.newestFirst(c.interactives), ...Praxis.notYet(c.interactives)];
-      const videos = [...Praxis.newestFirst(c.videos), ...Praxis.notYet(c.videos)];
+      const live = Praxis.newestFirst(c.videos);
+      const films = live.filter(Praxis.isFilm);
+      const sets = c.series.filter((s) => Praxis.inSeries(c, s).length);
+      const allShorts = live.filter((v) => !Praxis.isFilm(v) && !Praxis.isLesson(c, v));
+      const shorts = allShorts.slice(0, 5);
       const tool = c.tools.find((t) => t.features);
       praxisSlot.innerHTML = `
+        ${films.length ? `<section class="group">
+          <div class="section-head"><h2>Films</h2><a class="text-link out" href="${Praxis.URL}#/library">The full library</a></div>
+          <div class="films">${films.map(Praxis.videoCard).join("")}</div>
+        </section>` : ""}
+        ${sets.length ? `<section class="group">
+          <div class="section-head"><h2>${sets.some((s) => s.kind === "course") ? "Courses and series" : "Series"}</h2></div>
+          <div class="bands">${sets.map((s) => Praxis.seriesBand(c, s)).join("")}</div>
+        </section>` : ""}
+        ${shorts.length ? `<section class="group">
+          <div class="section-head"><h2>${allShorts.length > shorts.length ? "Latest Shorts" : "Shorts"}</h2><a class="text-link out" href="${Praxis.URL}#/library">${allShorts.length > shorts.length ? `All ${allShorts.length} Shorts` : "The full library"}</a></div>
+          <div class="shelf">${shorts.map(Praxis.videoCard).join("")}</div>
+        </section>` : ""}
         ${pieces.length ? `<section class="group">
           <div class="section-head"><h2>Interactive</h2><a class="text-link out" href="${Praxis.URL}#/interactive">All interactive pieces</a></div>
           <div class="pieces">${pieces.map(Praxis.pieceCard).join("")}</div>
-        </section>` : ""}
-        ${videos.length ? `<section class="group">
-          <div class="section-head"><h2>Videos</h2><a class="text-link out" href="${Praxis.URL}#/library">The full library</a></div>
-          <div class="shelf">${videos.map(Praxis.videoCard).join("")}</div>
         </section>` : ""}
         ${tool ? `<section class="section">
           <div class="split">
