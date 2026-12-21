@@ -77,9 +77,10 @@
     if (!choice) return;
     const value = choice.dataset.consent;
     save(value);
-    if (typeof gtag === "function") {
-      gtag("consent", "update", { analytics_storage: value === "accepted" ? "granted" : "denied" });
-    }
+    // Accepting fetches Google Analytics; declining (or changing your mind)
+    // turns its storage off for anything already loaded.
+    if (value === "accepted" && window.OakridgeAnalytics) window.OakridgeAnalytics.load();
+    else if (typeof gtag === "function") gtag("consent", "update", { analytics_storage: "denied" });
     banner.classList.remove("visible");
   });
   if (!saved()) banner.classList.add("visible");

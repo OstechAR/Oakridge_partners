@@ -34,13 +34,65 @@ const Praxis = (() => {
     </div></div>`;
   }
 
+  /* ---------- Kinds of content (the same rules Praxis uses) ---------- */
+  const isFilm = (v) => v.format === "long";
+  const seriesOf = (c, v) => c.series.find((s) => s.id === v.series);
+  const isLesson = (c, v) => (seriesOf(c, v) || {}).kind === "course";
+  const inSeries = (c, s) => c.videos.filter((v) => v.series === s.id && isLive(v)).sort((a, b) => (a.step || 0) - (b.step || 0));
+  const kindOf = (v) => v.label || (isFilm(v) ? "Film" : FORMATS[v.format] || "");
+
+  /* The picture on a card: the video's own YouTube still when it has one,
+     otherwise its block poster. */
+  const ytId = (v) => (/^[\w-]{6,20}$/.test(v.youtube || "") ? v.youtube : "");
+  function still(v, wide) {
+    const id = ytId(v);
+    if (!id || !isLive(v)) return poster(v, wide);
+    return `<div class="poster still${wide ? " wide" : ""}" aria-hidden="true">
+      <img src="https://i.ytimg.com/vi/${id}/${wide ? "hq720" : "oardefault"}.jpg" data-alt-src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
+      ${v.length ? `<span class="len">${esc(v.length)}</span>` : ""}</div>`;
+  }
+  // YouTube answers a missing still with a tiny grey placeholder, not an error.
+  function swapStill(img) {
+    const alt = img.dataset && img.dataset.altSrc;
+    if (!alt) return;
+    delete img.dataset.altSrc;
+    img.src = alt;
+  }
+  document.addEventListener("load", (e) => {
+    const img = e.target;
+    if (img.tagName === "IMG" && img.dataset.altSrc && img.naturalWidth <= 120) swapStill(img);
+  }, true);
+  document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") swapStill(e.target); }, true);
+
   function videoCard(v) {
-    const inner = `${poster(v, false)}
+    const wide = isFilm(v);
+    const inner = `${still(v, wide)}
       <div><h3>${esc(v.title)}</h3>
-      <div class="meta"><span>${esc(FORMATS[v.format] || "")}</span><span>${esc(isLive(v) ? formatDate(v.date) : v.stage || "Coming up")}</span></div></div>`;
+      <div class="meta"><span>${esc(kindOf(v))}${wide && v.length ? ", " + esc(v.length) : ""}</span><span>${esc(isLive(v) ? formatDate(v.date) : v.stage || "Coming up")}</span></div></div>`;
+    const cls = wide ? "card film" : "card";
     return isLive(v)
-      ? `<a class="card" href="${URL_BASE}#/library/${encodeURIComponent(v.id)}">${inner}</a>`
-      : `<div class="card">${inner}</div>`;
+      ? `<a class="${cls}" href="${URL_BASE}#/library/${encodeURIComponent(v.id)}">${inner}</a>`
+      : `<div class="${cls}">${inner}</div>`;
+  }
+
+  /* A course or series as one band, linking to its page on Praxis. */
+  function seriesBand(c, s) {
+    const items = inSeries(c, s);
+    const course = s.kind === "course";
+    const film = c.videos.find((v) => v.id === s.film && isLive(v));
+    const count = course
+      ? (s.planned && s.planned > items.length ? `${items.length} of ${s.planned} lessons out` : `${items.length} lessons`)
+      : `${items.length} parts${film ? " and a film" : ""}`;
+    const href = `${URL_BASE}#/series/${encodeURIComponent(s.id)}`;
+    return `<div class="split band">
+      <div>
+        <p class="kicker">${course ? "Course" : "Series"}<span>${esc(count)}</span></p>
+        <h3 class="band-title">${esc(s.title)}</h3>
+        ${s.blurb ? `<p class="lede">${esc(s.blurb)}</p>` : ""}
+        <div class="actions"><a class="btn primary out" href="${href}">${course ? "Open the course" : "See the series"}</a></div>
+      </div>
+      <a href="${href}" tabindex="-1" aria-hidden="true">${s.poster ? poster(s, true) : film ? still(film, true) : ""}</a>
+    </div>`;
   }
 
   function pieceCard(p) {
@@ -55,6 +107,7 @@ const Praxis = (() => {
 
   const tidy = (c) => ({
     videos: (c && c.videos) || [],
+    series: (c && c.series) || [],
     interactives: (c && c.interactives) || [],
     tools: (c && c.tools) || [],
   });
@@ -73,5 +126,5 @@ const Praxis = (() => {
 
   const lockup = `<div class="by-praxis">${EMBLEM}<b>Praxis</b><span>by Oakridge</span></div>`;
 
-  return { URL: URL_BASE, EMBLEM, lockup, isLive, newestFirst, notYet, poster, videoCard, pieceCard, onContent };
+  return { URL: URL_BASE, EMBLEM, lockup, isLive, newestFirst, notYet, poster, videoCard, pieceCard, seriesBand, isFilm, isLesson, inSeries, onContent };
 })();
