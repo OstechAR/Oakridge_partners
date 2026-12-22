@@ -65,7 +65,7 @@
   banner.setAttribute("aria-label", "Cookie preferences");
   banner.innerHTML = `
     <div class="cookie-banner-inner">
-      <p>We use analytics cookies to understand how visitors use this site. Nothing is used to sell your data. See the <a href="${ROOT}privacy.html">privacy policy</a>.</p>
+      <p>We use analytics and affiliate-tracking cookies to understand how visitors use this site and to credit referrals. Nothing is used to sell your data. See the <a href="${ROOT}privacy.html">privacy policy</a>.</p>
       <div class="actions">
         <button type="button" class="btn" data-consent="declined">Decline</button>
         <button type="button" class="btn primary" data-consent="accepted">Accept</button>
