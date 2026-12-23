@@ -72,6 +72,15 @@
       return;
     }
     document.title = `${a.title} | Oakridge Partners`;
+    // Every guide shares guide.html, so each one's own address and title are set here.
+    const here = `https://oakridgepartners.ca/guide.html?slug=${encodeURIComponent(a.slug)}`;
+    const canonical = document.createElement("link"); canonical.rel = "canonical"; canonical.href = here; document.head.appendChild(canonical);
+    const og = (name, value) => {
+      let m = document.querySelector(`meta[property="${name}"]`);
+      if (!m) { m = document.createElement("meta"); m.setAttribute("property", name); document.head.appendChild(m); }
+      m.content = value;
+    };
+    og("og:url", here); og("og:title", document.title);
     const info = CATEGORIES[a.category] || {};
     // a.content is HTML written by us in data/articles.json.
     article.innerHTML = `${back}
