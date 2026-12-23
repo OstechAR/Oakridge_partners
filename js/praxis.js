@@ -48,15 +48,16 @@ const Praxis = (() => {
     const id = ytId(v);
     if (!id || !isLive(v)) return poster(v, wide);
     return `<div class="poster still${wide ? " wide" : ""}" aria-hidden="true">
-      <img src="https://i.ytimg.com/vi/${id}/${wide ? "hq720" : "oardefault"}.jpg" data-alt-src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
+      <img src="https://i.ytimg.com/vi/${id}/${wide ? "hq720" : "oardefault"}.jpg" data-alt-src="${(wide ? ["hqdefault"] : ["oar2", "hqdefault"]).map((f) => `https://i.ytimg.com/vi/${id}/${f}.jpg`).join("|")}" alt="" loading="lazy">
       ${v.length ? `<span class="len">${esc(v.length)}</span>` : ""}</div>`;
   }
   // YouTube answers a missing still with a tiny grey placeholder, not an error.
   function swapStill(img) {
-    const alt = img.dataset && img.dataset.altSrc;
-    if (!alt) return;
-    delete img.dataset.altSrc;
-    img.src = alt;
+    const spare = ((img.dataset && img.dataset.altSrc) || "").split("|").filter(Boolean);
+    if (!spare.length) return;
+    const next = spare.shift();
+    if (spare.length) img.dataset.altSrc = spare.join("|"); else delete img.dataset.altSrc;
+    img.src = next;
   }
   document.addEventListener("load", (e) => {
     const img = e.target;
