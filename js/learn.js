@@ -40,6 +40,8 @@
             <ul class="rows">${tool.features.map(([n, d]) => `<li><b>${esc(n)}</b><span class="desc">${esc(d)}</span></li>`).join("")}</ul>
           </div>
         </section>` : ""}`;
+      // The first pictures are on screen as the page opens: fetch them straight away, not lazily.
+      [...praxisSlot.querySelectorAll('img[loading="lazy"]')].slice(0, 2).forEach((img, n) => { img.loading = "eager"; if (!n) img.fetchPriority = "high"; });
     });
   }
 
@@ -88,7 +90,7 @@
       <p class="when">${esc(labelForCategory(a.category))}${a.read_time ? " · " + esc(a.read_time) : ""}</p>
       <div class="body">${a.content || ""}</div>
       <div class="next">
-        ${info.praxis ? `<div class="understand"><h3>Keep going on Praxis</h3><div class="rows">
+        ${info.praxis ? `<div class="understand"><h2>Keep going on Praxis</h2><div class="rows">
           <a class="row" href="${PRAXIS_URL}${esc(info.praxis.path)}"><span class="tag p">Praxis</span><span><b>${esc(info.praxis.title)}</b><br><span>${esc(info.praxis.note)}</span></span></a>
         </div></div>` : ""}
         <div class="actions"><a class="btn primary" href="questionnaire.html">See what fits you</a><a class="btn" href="learn.html">More to learn</a></div>

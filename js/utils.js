@@ -25,8 +25,11 @@ function blocksHTML(kind, n) {
   return Array.from({ length: n }, () => `<i class="blk ${kind}"></i>`).join("");
 }
 
-/** Fetch and parse a JSON file from /data. Returns null on failure. */
+/** Fetch and parse a JSON file from /data. Returns null on failure.
+    The page stays hidden (see the line in each page's <head>) until every file
+    asked for while it loads has arrived and been drawn. */
 async function loadJSON(path) {
+  window.pageWaits = (window.pageWaits || 0) + 1;
   try {
     const res = await fetch(path);
     if (!res.ok) throw new Error(`${path} responded with ${res.status}`);
@@ -34,5 +37,9 @@ async function loadJSON(path) {
   } catch (err) {
     console.error(`Oakridge: could not load ${path}`, err);
     return null;
+  } finally {
+    window.pageWaits -= 1;
+    // After a pause, so the code that asked for the file has drawn it first.
+    if (!window.pageWaits && window.pageBuilt) setTimeout(() => { if (!window.pageWaits) window.pageBuilt(); }, 0);
   }
 }
