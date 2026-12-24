@@ -18,7 +18,7 @@
   ];
 
   const MARK = '<span class="mark" aria-hidden="true"><i class="g"></i><i class="b"></i><i class="w"></i></span>';
-  const brand = `<a class="brand" href="${ROOT}index.html" aria-label="Oakridge Partners, home">${MARK}<b>Oakridge</b><span class="sub">Partners</span></a>`;
+  const brand = `<a class="brand" href="${ROOT}index.html" aria-label="Oakridge Partners, home">${MARK}<b>Oakridge</b> <span class="sub">Partners</span></a>`;
 
   const here = window.location.pathname.split("/").pop() || "index.html";
   const isHere = (item) => item.href === here || (item.also || []).includes(here);

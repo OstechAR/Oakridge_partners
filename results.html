@@ -10,11 +10,16 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="images/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="data/categories.json" as="fetch" crossorigin>
+<link rel="preload" href="data/products.json" as="fetch" crossorigin>
+<link rel="preload" href="data/articles.json" as="fetch" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <!-- Analytics, off until the visitor accepts the cookie banner. -->
 <script src="js/analytics.js"></script>
+<!-- The header and most sections are filled in by the scripts at the end of the page.
+     Hold the first paint until they have run, so nothing jumps. Shows anyway after 3 seconds. -->
+<script>(function(r){r.classList.add('building');var show=function(){r.classList.remove('building')};window.pageBuilt=show;document.addEventListener('DOMContentLoaded',function(){if(!window.pageWaits)show()});setTimeout(show,3000)})(document.documentElement)</script>
 </head>
 <body>
 <!-- The site bar and footer are built by js/main.js so every page matches. -->

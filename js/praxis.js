@@ -44,11 +44,20 @@ const Praxis = (() => {
   /* The picture on a card: the video's own YouTube still when it has one,
      otherwise its block poster. */
   const ytId = (v) => (/^[\w-]{6,20}$/.test(v.youtube || "") ? v.youtube : "");
+  // YouTube keeps WebP stills, about a third of the size of the JPEGs, under vi_webp.
+  const ytStill = (id, file) => `https://i.ytimg.com/${file.endsWith(".webp") ? "vi_webp" : "vi"}/${id}/${file}`;
+  function stillImg(id, wide) {
+    // Tried in order. A Short with no custom thumbnail has no "oardefault"; "oar2" is a
+    // clean vertical frame. The JPEGs are for a browser that cannot show WebP.
+    const files = wide ? ["hq720.webp", "hq720.jpg", "hqdefault.jpg"] : ["oardefault.webp", "oar2.webp", "oar2.jpg", "hqdefault.jpg"];
+    const [first, ...spare] = files.map((f) => ytStill(id, f));
+    return `<img src="${first}" data-alt-src="${spare.join("|")}" alt="" loading="lazy" decoding="async">`;
+  }
   function still(v, wide) {
     const id = ytId(v);
     if (!id || !isLive(v)) return poster(v, wide);
     return `<div class="poster still${wide ? " wide" : ""}" aria-hidden="true">
-      <img src="https://i.ytimg.com/vi/${id}/${wide ? "hq720" : "oardefault"}.jpg" data-alt-src="${(wide ? ["hqdefault"] : ["oar2", "hqdefault"]).map((f) => `https://i.ytimg.com/vi/${id}/${f}.jpg`).join("|")}" alt="" loading="lazy">
+      ${stillImg(id, wide)}
       ${v.length ? `<span class="len">${esc(v.length)}</span>` : ""}</div>`;
   }
   // YouTube answers a missing still with a tiny grey placeholder, not an error.
@@ -116,16 +125,18 @@ const Praxis = (() => {
   /** Calls back straight away with the saved copy, then again if the
       live Praxis content arrives. */
   function onContent(callback) {
+    const saved = JSON.stringify(window.PRAXIS_SNAPSHOT);
     callback(tidy(window.PRAXIS_SNAPSHOT));
     if (!/^https?:$/.test(location.protocol)) return;
     const s = document.createElement("script");
     s.src = URL_BASE + "content.js";
     s.async = true;
-    s.onload = () => { if (window.PRAXIS) callback(tidy(window.PRAXIS)); };
+    // Draw again only if Praxis has changed since the saved copy was taken.
+    s.onload = () => { if (window.PRAXIS && JSON.stringify(window.PRAXIS) !== saved) callback(tidy(window.PRAXIS)); };
     document.head.appendChild(s);
   }
 
-  const lockup = `<div class="by-praxis">${EMBLEM}<b>Praxis</b><span>by Oakridge</span></div>`;
+  const lockup = `<div class="by-praxis">${EMBLEM}<b>Praxis</b> <span>by Oakridge</span></div>`;
 
   return { URL: URL_BASE, EMBLEM, lockup, isLive, newestFirst, notYet, poster, videoCard, pieceCard, seriesBand, isFilm, isLesson, inSeries, onContent };
 })();

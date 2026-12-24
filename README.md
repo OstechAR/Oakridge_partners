@@ -86,6 +86,10 @@ following the note at the top of that file.
 Edit `data/articles.json`. Each guide's `category` decides which Praxis
 piece it links to at the end.
 
+## Fonts
+Geist is served from `fonts/`, not from Google, so a page does not wait on
+another address before it can show text. Its licence is `fonts/LICENSE.txt`.
+
 ## Running locally
 
 ```bash
